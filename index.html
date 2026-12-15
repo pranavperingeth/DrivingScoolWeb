@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__title__</title>
+<meta name="description" content="__description__">
+<meta property="og:title" content="__title__">
+<meta property="og:description" content="__description__">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#101216">
+__meta__
+<link rel="icon" href="/mark.svg">
+<link rel="preload" href="/saira.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Saira;src:url(/saira.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif}
+#boot{display:none;position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .56s}
+#boot.run{display:block}
+#boot .veil{position:absolute;inset:0;background:#101216}
+#boot.peel .veil{animation:lift .6s ease-in forwards}
+@keyframes lift{to{opacity:0}}
+#boot .lane{position:absolute;top:53%;width:100%;height:3px;background:repeating-linear-gradient(90deg,#fff6 0 28px,transparent 28px 56px)}
+#boot .car{position:absolute;bottom:100%;width:clamp(110px,15vw,230px);aspect-ratio:38/26}
+#boot img{position:absolute;width:100%;animation:bob .28s ease-in-out infinite alternate}
+#boot .tyre{width:23.16%;bottom:-1%;left:12%;animation:spin .48s linear infinite}
+#boot .front{left:66.8%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{to{transform:translateY(2%)}}
+#boot aside{position:absolute;top:61%;left:50%;translate:-50%;font:700 16px Saira,Arial;display:flex;gap:1em;white-space:nowrap}
+#meter{font-variant-numeric:tabular-nums;color:#ffcf22;min-width:5ch}
+#boot i{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(#d3d7dce0, #bfc8d14a 48%,transparent 70%);will-change:transform,opacity;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#boot .lane{display:none}#boot aside{top:49%}}
+</style>
+</head>
+<body>
+<div id="boot" role="status">
+ <div class="veil"></div>
+ <div class="lane"><div class="car"><img src="/body.png" alt=""><img class="tyre" src="/wheel.png" alt=""><img class="tyre front" src="/wheel.png" alt=""></div></div>
+ <aside>__loading__ <span id="meter">0%</span></aside>
+</div>
+<script>
+(()=>{
+ const opts=__settings__, boot=document.getElementById('boot'),car=boot.querySelector('.car'),meter=document.getElementById('meter')
+ const start=performance.now(),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+ boot.className='run'
+ const count=innerWidth<opts.breakpoint?opts.mobileSmoke:opts.smoke
+ const smoke=Array.from({length:quiet?0:count},()=>boot.appendChild(document.createElement('i')).style)
+ let ready=0,finish=0,x=0,last=0
+ const tasks=new Set()
+ window.loadedPart=key=>{
+ tasks.add(key)
+ ready=tasks.size*20
+ }
+ document.fonts.load('900 40px Saira').catch(()=>{}).finally(()=>window.loadedPart('font'))
+ Promise.allSettled([...boot.querySelectorAll('img')].map(i=>i.decode())).then(()=>window.loadedPart('sprites'))
+ function loop(time){
+ const elapsed=time-start,W=innerWidth,H=innerHeight
+ if(!finish&&ready>=100&&elapsed>=opts.minimumMs){finish=time;last=x;window.dispatchEvent(new Event('ignite'))}
+ const t=finish?(time-finish)/650:0
+ const value=Math.floor(Math.min(ready,100*elapsed/opts.minimumMs))
+ if(meter.textContent!==value+'%')meter.textContent=value+'%'
+ const width=Math.min(230,Math.max(110,W*.15))
+ x=finish?last+(W+width)*t*t:((elapsed/3100+.19)%1)*(W+width)-width
+ car.style.transform='translate3d('+x+'px,0,0)'
+ for(let i=0;i<smoke.length;i++){
+ const phase=(elapsed/920+i/count)%1,seed=i*31.21
+ const spread=Math.min(1,t*1.65)
+ const a=(x+width*.19-phase*280)*(1-spread)+W*(i%4+.5)/4*spread
+ const b=H*.53-16-phase*(56+33*Math.sin(seed))+Math.cos(seed+elapsed/345)*17+spread*H*(Math.sin(seed)*.43)
+ smoke[i].transform='translate3d('+(a-60)+'px,'+(b-60)+'px,0) scale(' + (.16+phase*1.25+spread*Math.max(W,H)/110) + ')'
+ smoke[i].opacity=.49*(1-phase)+spread*.64
+ }
+ if(t>.42&&!quiet)boot.classList.add('peel')
+ if(finish&&(quiet||t>.84)){
+ boot.style.opacity=0
+ boot.style.pointerEvents='none'
+ setTimeout(()=>boot.remove(),600)
+ return
+ }
+ requestAnimationFrame(loop)
+ }
+ requestAnimationFrame(loop)
+ setTimeout(()=>{if(boot.isConnected&&!finish){boot.remove();document.getElementById('backup').hidden=!!document.querySelector('main');window.dispatchEvent(new Event('ignite'))}},15000)
+})()
+</script>
+<div id="backup" hidden>__fallback__</div>
+<noscript>__fallback__</noscript>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
