@@ -12,8 +12,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="./mark.svg">
 <link rel="preload" href="./saira.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Saira;src:url(saira.woff2)format("woff2");font-weight:100 900;font-display:swap}body{color:#fff;background:#101216;margin:0;font-family:Arial,sans-serif}#boot{z-index:100;transition:opacity .56s;display:none;position:fixed;inset:0;overflow:hidden}#boot.run{display:block}#boot .veil{background:#101216;position:absolute;inset:0}#boot.peel .veil{animation:.6s ease-in forwards lift}@keyframes lift{to{opacity:0}}#boot .lane{background:repeating-linear-gradient(90deg,#fff6 0 28px,#0000 28px 56px);width:100%;height:3px;position:absolute;top:53%}#boot .car{aspect-ratio:38/26;width:clamp(110px,15vw,230px);position:absolute;bottom:100%}#boot img{width:100%;animation:.28s ease-in-out infinite alternate bob;position:absolute}#boot .tyre{width:23.16%;animation:.48s linear infinite spin;bottom:-1%;left:12%}#boot .front{left:66.8%}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(2%)}}#boot aside{white-space:nowrap;gap:1em;font:700 16px Saira,Arial;display:flex;position:absolute;top:61%;left:50%;translate:-50%}#meter{font-variant-numeric:tabular-nums;color:#ffcf22;min-width:5ch}#boot i{will-change:transform,opacity;pointer-events:none;background:radial-gradient(#d3d7dce0,#bfc8d14a 48%,#0000 70%);border-radius:50%;width:120px;height:120px;position:absolute}@media (prefers-reduced-motion:reduce){#boot .lane{display:none}#boot aside{top:49%}}</style>
-  <script type="module" crossorigin src="./assets/index-cmFor3x5.js"></script>
+<style>@font-face{font-family:Saira;src:url(saira.woff2)format("woff2");font-weight:100 900;font-display:swap}body{color:#fff;background:#101216;margin:0;font-family:Arial,sans-serif}#boot{z-index:100;transition:opacity .56s;display:none;position:fixed;inset:0;overflow:hidden}#boot.run{display:block}#boot .veil{background:#101216;position:absolute;inset:0}#boot.peel .veil{animation:.6s ease-in forwards lift}@keyframes lift{to{opacity:0}}#boot .lane{background:repeating-linear-gradient(90deg,#fff6 0 28px,#0000 28px 56px);width:100%;height:3px;position:absolute;top:53%}#boot .car{aspect-ratio:38/26;width:clamp(110px,15vw,230px);position:absolute;bottom:100%}#boot img{width:100%;animation:.28s ease-in-out infinite alternate bob;position:absolute}#boot .tyre{width:23.16%;animation:.48s linear infinite spin;bottom:-1%;left:12%}#boot .front{left:66.8%}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(2%)}}#boot aside{white-space:nowrap;gap:1em;font:700 16px Saira,Arial;display:flex;position:absolute;top:61%;left:50%;translate:-50%}#meter{font-variant-numeric:tabular-nums;color:#ffcf22;min-width:5ch}#boot i{opacity:0;will-change:transform,opacity;pointer-events:none;background:radial-gradient(#d3d7dce0,#bfc8d14a 48%,#0000 70%);border-radius:50%;width:120px;height:120px;position:absolute}@media (prefers-reduced-motion:reduce){#boot .lane{display:none}#boot aside{top:49%}}</style>
+  <script type="module" crossorigin src="./assets/index-BqyS6bxE.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-B0LyQL2c.css">
 </head>
 <body>
@@ -38,6 +38,7 @@
  document.fonts.load('900 40px Saira').catch(()=>{}).finally(()=>window.loadedPart('font'))
  Promise.allSettled([...boot.querySelectorAll('img')].map(i=>i.decode())).then(()=>window.loadedPart('sprites'))
  function loop(time){
+ if(!boot.isConnected)return
  const elapsed=time-start,W=innerWidth,H=innerHeight
  if(!finish&&ready>=100&&elapsed>=opts.minimumMs){finish=time;last=x;window.dispatchEvent(new Event('ignite'))}
  const t=finish?(time-finish)/650:0
@@ -63,7 +64,7 @@
  }
  requestAnimationFrame(loop)
  }
- requestAnimationFrame(loop)
+ loop(start)
  setTimeout(()=>{if(boot.isConnected&&!finish){boot.remove();document.getElementById('backup').hidden=!!document.querySelector('main');window.dispatchEvent(new Event('ignite'))}},15000)
 })()
 </script>
