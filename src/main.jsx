@@ -64,10 +64,18 @@ function App() {
   useEffect(() => {
     if (!still && !fallback) {
       show(scrollY < (settings.pinScreens + 1) * innerHeight)
-      const timer = setTimeout(() => {
-        if (document.querySelector('#boot:not(.peel)')) failed()
-      }, 9000)
-      return () => clearTimeout(timer)
+      // Safari can suspend painting in covered windows. Only time out when
+      // frames are actually being presented and the scene still isn't ready.
+      let frame, previous = performance.now(), activeMs = 0
+      function check(now) {
+        if (!document.querySelector('#boot:not(.peel)')) return
+        if (!document.hidden) activeMs += Math.min(100, Math.max(0, now - previous))
+        previous = now
+        if (activeMs >= 9000) failed()
+        else frame = requestAnimationFrame(check)
+      }
+      frame = requestAnimationFrame(check)
+      return () => cancelAnimationFrame(frame)
     }
     window.loadedPart('world')
     const img = new Image()

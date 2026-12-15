@@ -29,7 +29,7 @@ body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif}
 @keyframes bob{to{transform:translateY(2%)}}
 #boot aside{position:absolute;top:61%;left:50%;translate:-50%;font:700 16px Saira,Arial;display:flex;gap:1em;white-space:nowrap}
 #meter{font-variant-numeric:tabular-nums;color:#ffcf22;min-width:5ch}
-#boot i{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(#d3d7dce0, #bfc8d14a 48%,transparent 70%);will-change:transform,opacity;pointer-events:none}
+#boot i{position:absolute;opacity:0;width:120px;height:120px;border-radius:50%;background:radial-gradient(#d3d7dce0, #bfc8d14a 48%,transparent 70%);will-change:transform,opacity;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#boot .lane{display:none}#boot aside{top:49%}}
 </style>
 </head>
@@ -55,6 +55,7 @@ body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif}
  document.fonts.load('900 40px Saira').catch(()=>{}).finally(()=>window.loadedPart('font'))
  Promise.allSettled([...boot.querySelectorAll('img')].map(i=>i.decode())).then(()=>window.loadedPart('sprites'))
  function loop(time){
+ if(!boot.isConnected)return
  const elapsed=time-start,W=innerWidth,H=innerHeight
  if(!finish&&ready>=100&&elapsed>=opts.minimumMs){finish=time;last=x;window.dispatchEvent(new Event('ignite'))}
  const t=finish?(time-finish)/650:0
@@ -80,7 +81,7 @@ body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif}
  }
  requestAnimationFrame(loop)
  }
- requestAnimationFrame(loop)
+ loop(start)
  setTimeout(()=>{if(boot.isConnected&&!finish){boot.remove();document.getElementById('backup').hidden=!!document.querySelector('main');window.dispatchEvent(new Event('ignite'))}},15000)
 })()
 </script>
