@@ -3,45 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__title__</title>
-<meta name="description" content="__description__">
-<meta property="og:title" content="__title__">
-<meta property="og:description" content="__description__">
+<title>Driving School | Ready, set, drive.</title>
+<meta name="description" content="Explore car and two-wheeler training, refresher lessons and licence assistance with Driving School. Compare courses and enquire about a slot.">
+<meta property="og:title" content="Driving School | Ready, set, drive.">
+<meta property="og:description" content="Explore car and two-wheeler training, refresher lessons and licence assistance with Driving School. Compare courses and enquire about a slot.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#101216">
-__meta__
-<link rel="icon" href="/mark.svg">
-<link rel="preload" href="/saira.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Saira;src:url(/saira.woff2) format('woff2');font-weight:100 900;font-display:swap}
-body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif}
-#boot{display:none;position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .56s}
-#boot.run{display:block}
-#boot .veil{position:absolute;inset:0;background:#101216}
-#boot.peel .veil{animation:lift .6s ease-in forwards}
-@keyframes lift{to{opacity:0}}
-#boot .lane{position:absolute;top:53%;width:100%;height:3px;background:repeating-linear-gradient(90deg,#fff6 0 28px,transparent 28px 56px)}
-#boot .car{position:absolute;bottom:100%;width:clamp(110px,15vw,230px);aspect-ratio:38/26}
-#boot img{position:absolute;width:100%;animation:bob .28s ease-in-out infinite alternate}
-#boot .tyre{width:23.16%;bottom:-1%;left:12%;animation:spin .48s linear infinite}
-#boot .front{left:66.8%}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bob{to{transform:translateY(2%)}}
-#boot aside{position:absolute;top:61%;left:50%;translate:-50%;font:700 16px Saira,Arial;display:flex;gap:1em;white-space:nowrap}
-#meter{font-variant-numeric:tabular-nums;color:#ffcf22;min-width:5ch}
-#boot i{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(#d3d7dce0, #bfc8d14a 48%,transparent 70%);will-change:transform,opacity;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#boot .lane{display:none}#boot aside{top:49%}}
-</style>
+<meta name="robots" content="noindex">
+<link rel="icon" href="./mark.svg">
+<link rel="preload" href="./saira.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Saira;src:url(saira.woff2)format("woff2");font-weight:100 900;font-display:swap}body{color:#fff;background:#101216;margin:0;font-family:Arial,sans-serif}#boot{z-index:100;transition:opacity .56s;display:none;position:fixed;inset:0;overflow:hidden}#boot.run{display:block}#boot .veil{background:#101216;position:absolute;inset:0}#boot.peel .veil{animation:.6s ease-in forwards lift}@keyframes lift{to{opacity:0}}#boot .lane{background:repeating-linear-gradient(90deg,#fff6 0 28px,#0000 28px 56px);width:100%;height:3px;position:absolute;top:53%}#boot .car{aspect-ratio:38/26;width:clamp(110px,15vw,230px);position:absolute;bottom:100%}#boot img{width:100%;animation:.28s ease-in-out infinite alternate bob;position:absolute}#boot .tyre{width:23.16%;animation:.48s linear infinite spin;bottom:-1%;left:12%}#boot .front{left:66.8%}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(2%)}}#boot aside{white-space:nowrap;gap:1em;font:700 16px Saira,Arial;display:flex;position:absolute;top:61%;left:50%;translate:-50%}#meter{font-variant-numeric:tabular-nums;color:#ffcf22;min-width:5ch}#boot i{will-change:transform,opacity;pointer-events:none;background:radial-gradient(#d3d7dce0,#bfc8d14a 48%,#0000 70%);border-radius:50%;width:120px;height:120px;position:absolute}@media (prefers-reduced-motion:reduce){#boot .lane{display:none}#boot aside{top:49%}}</style>
+  <script type="module" crossorigin src="./assets/index-cmFor3x5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B0LyQL2c.css">
 </head>
 <body>
 <div id="boot" role="status">
  <div class="veil"></div>
- <div class="lane"><div class="car"><img src="/body.png" alt=""><img class="tyre" src="/wheel.png" alt=""><img class="tyre front" src="/wheel.png" alt=""></div></div>
- <aside>__loading__ <span id="meter">0%</span></aside>
+ <div class="lane"><div class="car"><img src="./body.png" alt=""><img class="tyre" src="./wheel.png" alt=""><img class="tyre front" src="./wheel.png" alt=""></div></div>
+ <aside>Warming up <span id="meter">0%</span></aside>
 </div>
 <script>
 (()=>{
- const opts=__settings__, boot=document.getElementById('boot'),car=boot.querySelector('.car'),meter=document.getElementById('meter')
+ const opts={"pinScreens":4.2,"changeAt":0.43,"carSeconds":19,"scooterSeconds":14,"minimumMs":1450,"dpr":1.65,"mobileDpr":1.15,"smoke":26,"mobileSmoke":12,"breakpoint":760}, boot=document.getElementById('boot'),car=boot.querySelector('.car'),meter=document.getElementById('meter')
  const start=performance.now(),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
  boot.className='run'
  const count=innerWidth<opts.breakpoint?opts.mobileSmoke:opts.smoke
@@ -84,9 +67,8 @@ body{margin:0;background:#101216;color:white;font-family:Arial,sans-serif}
  setTimeout(()=>{if(boot.isConnected&&!finish){boot.remove();document.getElementById('backup').hidden=!!document.querySelector('main');window.dispatchEvent(new Event('ignite'))}},15000)
 })()
 </script>
-<div id="backup" hidden>__fallback__</div>
-<noscript>__fallback__</noscript>
+<div id="backup" hidden><h1>Driving School</h1><img width="450" style="max-width:100%" src="./drive.png" alt="A yellow learner car on a cone-lined H practice track."><p>Explore car and two-wheeler training, refresher lessons and licence assistance with Driving School. Compare courses and enquire about a slot.</p><h2>Car driving</h2><p>From pedal basics to reversing into a bay. {{CAR_PRICE}}</p><h2>Two-wheeler</h2><p>Balance, braking and tight turns on two wheels. {{RIDER_PRICE}}</p><h2>Refresher</h2><p>Get back behind the wheel. Revisit parking, junctions and busy roads. {{REFRESHER_PRICE}}</p><h2>Licence assistance</h2><p>Plan your paperwork, appointments and test day. {{LICENCE_FEE}}</p><p>{{ADDRESS}} · {{PHONE}} · {{EMAIL}}</p></div>
+<noscript><h1>Driving School</h1><img width="450" style="max-width:100%" src="./drive.png" alt="A yellow learner car on a cone-lined H practice track."><p>Explore car and two-wheeler training, refresher lessons and licence assistance with Driving School. Compare courses and enquire about a slot.</p><h2>Car driving</h2><p>From pedal basics to reversing into a bay. {{CAR_PRICE}}</p><h2>Two-wheeler</h2><p>Balance, braking and tight turns on two wheels. {{RIDER_PRICE}}</p><h2>Refresher</h2><p>Get back behind the wheel. Revisit parking, junctions and busy roads. {{REFRESHER_PRICE}}</p><h2>Licence assistance</h2><p>Plan your paperwork, appointments and test day. {{LICENCE_FEE}}</p><p>{{ADDRESS}} · {{PHONE}} · {{EMAIL}}</p></noscript>
 <div id="root"></div>
-<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
